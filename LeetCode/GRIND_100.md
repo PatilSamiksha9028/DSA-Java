@@ -14,7 +14,7 @@ Track your progress on the Grind 100 coding interview preparation list.
 - [ ] 3Sum
 - [ ] Container With Most Water
 - [ ] Move Zeroes
-- [ ] Sort Colors
+- [x] [Sort Colors](./Java/Medium/75. Sort Colors/)
 - [ ] Product of Array Except Self
 - [ ] Next Permutation
 - [ ] Trapping Rain Water
@@ -23,7 +23,7 @@ Track your progress on the Grind 100 coding interview preparation list.
 - [ ] Find All Numbers Disappeared in an Array
 
 ### 📂 Subarray & Sliding Window
-- [x] [Maximum Subarray](./Java/Medium/53. Maximum Subarray/)
+- [ ] Maximum Subarray
 - [ ] Subarray Sum Equals K
 - [ ] Sliding Window Maximum
 - [ ] Longest Substring Without Repeating Characters

@@ -3,7 +3,7 @@
 Track your progress on the Curated 100hrs DSA core interview preparation list.
 
 ## Progress
-- **Completed:** 4 / 238 (1.7%)
+- **Completed:** 3 / 238 (1.3%)
 
 ---
 
@@ -96,7 +96,7 @@ Track your progress on the Curated 100hrs DSA core interview preparation list.
 - [ ] Count Nice Pairs
 
 ### 📂 MODULE  3.5: SORTINGBASED THINKING Sort
-- [ ] Sort Colors
+- [x] [Sort Colors](./Java/Medium/75. Sort Colors/)
 - [ ] Sort Array by Parity
 - [ ] Squares of a Sorted Array
 - [ ] Third Maximum Number
@@ -112,7 +112,7 @@ Track your progress on the Curated 100hrs DSA core interview preparation list.
 - [ ] Maximum Gap
 
 ### 📂 MODULE  3.7: SUBARRAY & PREFIX INTUITION
-- [x] [Maximum Subarray](./Java/Medium/53. Maximum Subarray/)
+- [ ] Maximum Subarray
 - [ ] Find Pivot Index
 - [ ] Product of Array Except Self
 - [ ] Partition Array Into Three Parts With Equal Sum
@@ -150,7 +150,7 @@ Track your progress on the Curated 100hrs DSA core interview preparation list.
 - [ ] Median of Two Sorted Arrays
 
 ### 📂 PART  2: SUBARRAYS, SUBSETS & KSUM This
-- [x] [Maximum Subarray](./Java/Medium/53. Maximum Subarray/)
+- [ ] Maximum Subarray
 - [ ] Subarray Sums Divisible by K
 - [ ] Subsets
 - [x] [Two Sum](./Java/Easy/1. Two Sum/)
