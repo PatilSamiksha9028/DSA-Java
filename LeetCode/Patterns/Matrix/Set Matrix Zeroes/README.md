@@ -1,6 +1,6 @@
 # 📝 Set Matrix Zeroes (LeetCode)
 
-🔗 [Problem Link](https://leetcode.com/problems/set-matrix-zeroes)
+🔗 [Problem Link](https://leetcode.com/problems/set-matrix-zeroes/)
 
 ![Difficulty](https://img.shields.io/badge/Difficulty-Medium-orange) ![Language](https://img.shields.io/badge/Language-Java-blue)
 
