@@ -10,7 +10,7 @@ Track your progress on the Striver's SDE Sheet top interview problems.
 ## Checklist
 
 ### 📂 Arrays & Matrix
-- [x] [Set Matrix Zeroes](./Java/Medium/Set Matrix Zeroes/)
+- [x] [Set Matrix Zeroes](./Java/Medium/73. Set Matrix Zeroes/)
 - [x] [Pascal's Triangle](./Java/Easy/118. Pascals Triangle/)
 - [ ] Next Permutation
 - [ ] Maximum Subarray
