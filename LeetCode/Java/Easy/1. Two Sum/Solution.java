@@ -1,20 +1,21 @@
 class Solution {
-    public int[] twoSum(int[] nums, int target) {
-        Map<Integer,Integer>map=new HashMap<>();
+    public int[] twoSum(int[] arr, int target) {
 
-        for(int i=0;i< nums.length;i++)
-        {
-            int num=nums[i];
-            int moreneeded=target-num;
+        int n = arr.length;
 
-            if(map.containsKey(moreneeded)){
-                return new int[]{map.get(moreneeded),i};
+        for (int i = 0; i < n; i++) {
+
+            for (int j = 0; j < n; j++) {
+
+                if (i == j)
+                    continue;
+
+                if (arr[i] + arr[j] == target) {
+                    return new int[]{i, j};
+                }
             }
-
-            map.put(num,i);
-
         }
-        return new int[]{-1,-1};
-        
+
+        return new int[]{-1, -1};
     }
 }
