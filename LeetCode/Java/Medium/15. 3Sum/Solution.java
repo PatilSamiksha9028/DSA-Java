@@ -4,56 +4,31 @@ import java.util.*;
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
 
-        List<List<Integer>> result = new ArrayList<>();
+        Set<List<Integer>> set = new HashSet<>();
 
-        Arrays.sort(nums);
+        for (int i = 0; i < nums.length; i++) {
 
-        for (int i = 0; i < nums.length - 2; i++) {
+            Set<Integer> hashset = new HashSet<>();
 
-            // Skip duplicate first numbers
-            if (i > 0 && nums[i] == nums[i - 1]) {
-                continue;
-            }
+            for (int j = i + 1; j < nums.length; j++) {
 
-            int left = i + 1;
-            int right = nums.length - 1;
+                int third = -(nums[i] + nums[j]);
 
-            while (left < right) {
+                if (hashset.contains(third)) {
 
-                int sum = nums[i] + nums[left] + nums[right];
+                    List<Integer> temp = Arrays.asList(
+                        nums[i], nums[j], third
+                    );
 
-                if (sum == 0) {
+                    Collections.sort(temp);
 
-                    result.add(Arrays.asList(
-                        nums[i], nums[left], nums[right]
-                    ));
-
-                    left++;
-                    right--;
-
-                    // Skip duplicate left numbers
-                    while (left < right &&
-                           nums[left] == nums[left - 1]) {
-                        left++;
-                    }
-
-                    // Skip duplicate right numbers
-                    while (left < right &&
-                           nums[right] == nums[right + 1]) {
-                        right--;
-                    }
+                    set.add(temp);
                 }
 
-                else if (sum < 0) {
-                    left++;
-                }
-
-                else {
-                    right--;
-                }
+                hashset.add(nums[j]);
             }
         }
 
-        return result;
+        return new ArrayList<>(set);
     }
 }
