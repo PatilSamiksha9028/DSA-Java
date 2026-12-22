@@ -4,30 +4,56 @@ import java.util.*;
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
 
-        Set<List<Integer>> set = new HashSet<>();
+        List<List<Integer>> result = new ArrayList<>();
 
-        int n = nums.length;
+        Arrays.sort(nums);
 
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) {
-                for (int k = j + 1; k < n; k++) {
+        for (int i = 0; i < nums.length - 2; i++) {
 
-                    if (nums[i] + nums[j] + nums[k] == 0) {
+            // Skip duplicate first numbers
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;
+            }
 
-                        List<Integer> temp = new ArrayList<>();
+            int left = i + 1;
+            int right = nums.length - 1;
 
-                        temp.add(nums[i]);
-                        temp.add(nums[j]);
-                        temp.add(nums[k]);
+            while (left < right) {
 
-                        Collections.sort(temp);
+                int sum = nums[i] + nums[left] + nums[right];
 
-                        set.add(temp);
+                if (sum == 0) {
+
+                    result.add(Arrays.asList(
+                        nums[i], nums[left], nums[right]
+                    ));
+
+                    left++;
+                    right--;
+
+                    // Skip duplicate left numbers
+                    while (left < right &&
+                           nums[left] == nums[left - 1]) {
+                        left++;
                     }
+
+                    // Skip duplicate right numbers
+                    while (left < right &&
+                           nums[right] == nums[right + 1]) {
+                        right--;
+                    }
+                }
+
+                else if (sum < 0) {
+                    left++;
+                }
+
+                else {
+                    right--;
                 }
             }
         }
 
-        return new ArrayList<>(set);
+        return result;
     }
 }
