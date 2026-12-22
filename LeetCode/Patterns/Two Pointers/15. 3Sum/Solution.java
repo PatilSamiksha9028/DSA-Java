@@ -4,56 +4,30 @@ import java.util.*;
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
 
-        List<List<Integer>> result = new ArrayList<>();
+        Set<List<Integer>> set = new HashSet<>();
 
-        Arrays.sort(nums);
+        int n = nums.length;
 
-        for (int i = 0; i < nums.length - 2; i++) {
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                for (int k = j + 1; k < n; k++) {
 
-            // Skip duplicate first numbers
-            if (i > 0 && nums[i] == nums[i - 1]) {
-                continue;
-            }
+                    if (nums[i] + nums[j] + nums[k] == 0) {
 
-            int left = i + 1;
-            int right = nums.length - 1;
+                        List<Integer> temp = new ArrayList<>();
 
-            while (left < right) {
+                        temp.add(nums[i]);
+                        temp.add(nums[j]);
+                        temp.add(nums[k]);
 
-                int sum = nums[i] + nums[left] + nums[right];
+                        Collections.sort(temp);
 
-                if (sum == 0) {
-
-                    result.add(Arrays.asList(
-                        nums[i], nums[left], nums[right]
-                    ));
-
-                    left++;
-                    right--;
-
-                    // Skip duplicate left numbers
-                    while (left < right &&
-                           nums[left] == nums[left - 1]) {
-                        left++;
+                        set.add(temp);
                     }
-
-                    // Skip duplicate right numbers
-                    while (left < right &&
-                           nums[right] == nums[right + 1]) {
-                        right--;
-                    }
-                }
-
-                else if (sum < 0) {
-                    left++;
-                }
-
-                else {
-                    right--;
                 }
             }
         }
 
-        return result;
+        return new ArrayList<>(set);
     }
 }
