@@ -1,10 +1,9 @@
-
 import java.util.*;
 
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
 
-        List<List<Integer>> result = new ArrayList<>();
+        List<List<Integer>> ans = new ArrayList<>();
 
         Arrays.sort(nums);
 
@@ -24,36 +23,31 @@ class Solution {
 
                 if (sum == 0) {
 
-                    result.add(Arrays.asList(
-                        nums[i], nums[left], nums[right]
-                    ));
+                    ans.add(Arrays.asList(nums[i], nums[left], nums[right]));
 
                     left++;
                     right--;
 
-                    // Skip duplicate left numbers
-                    while (left < right &&
-                           nums[left] == nums[left - 1]) {
+                    // Skip duplicate left values
+                    while (left < right && nums[left] == nums[left - 1]) {
                         left++;
                     }
 
-                    // Skip duplicate right numbers
-                    while (left < right &&
-                           nums[right] == nums[right + 1]) {
+                    // Skip duplicate right values
+                    while (left < right && nums[right] == nums[right + 1]) {
                         right--;
                     }
-                }
 
+                } 
                 else if (sum < 0) {
                     left++;
-                }
-
+                } 
                 else {
                     right--;
                 }
             }
         }
 
-        return result;
+        return ans;
     }
 }
