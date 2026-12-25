@@ -3,7 +3,7 @@
 Track your progress on the Striver's SDE Sheet top interview problems.
 
 ## Progress
-- **Completed:** 6 / 76 (7.9%)
+- **Completed:** 7 / 76 (9.2%)
 
 ---
 
@@ -28,7 +28,7 @@ Track your progress on the Striver's SDE Sheet top interview problems.
 - [ ] Majority Element II
 - [ ] Unique Paths
 - [x] [Two Sum](./Java/Easy/1. Two Sum/)
-- [ ] 4Sum
+- [x] [4Sum](./Java/Medium/4Sum/)
 - [ ] Longest Consecutive Sequence
 - [ ] Longest Substring Without Repeating Characters
 
