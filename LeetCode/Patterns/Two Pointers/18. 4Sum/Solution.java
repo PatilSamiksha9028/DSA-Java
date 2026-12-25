@@ -4,41 +4,71 @@ class Solution {
     public List<List<Integer>> fourSum(int[] nums, int target) {
 
         int n = nums.length;
+        List<List<Integer>> ans = new ArrayList<>();
 
-        Set<List<Integer>> st = new HashSet<>();
+        // Step 1: Sort the array
+        Arrays.sort(nums);
 
-        for (int i = 0; i < n; i++) {
+        // Step 2: First element
+        for (int i = 0; i < n - 3; i++) {
 
-            for (int j = i + 1; j < n; j++) {
+            // Skip duplicate elements
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;
+            }
 
-                Set<Long> hashSet = new HashSet<>();
+            // Step 3: Second element
+            for (int j = i + 1; j < n - 2; j++) {
 
-                for (int k = j + 1; k < n; k++) {
+                // Skip duplicate elements
+                if (j > i + 1 && nums[j] == nums[j - 1]) {
+                    continue;
+                }
 
-                    long sum = (long) nums[i] + nums[j];
-                    sum += nums[k];
+                // Step 4: Two pointers
+                int k = j + 1;
+                int l = n - 1;
 
-                    long fourth = (long) target - sum;
+                while (k < l) {
 
-                    if (hashSet.contains(fourth)) {
+                    // Calculate sum
+                    long sum = (long) nums[i] + nums[j]
+                             + nums[k] + nums[l];
 
-                        List<Integer> temp = new ArrayList<>();
+                    if (sum == target) {
 
-                        temp.add(nums[i]);
-                        temp.add(nums[j]);
-                        temp.add(nums[k]);
-                        temp.add((int) fourth);
+                        // Store quadruplet
+                        List<Integer> temp = Arrays.asList(
+                            nums[i], nums[j], nums[k], nums[l]
+                        );
 
-                        Collections.sort(temp);
+                        ans.add(temp);
 
-                        st.add(temp);
+                        // Move both pointers
+                        k++;
+                        l--;
+
+                        // Skip duplicates
+                        while (k < l && nums[k] == nums[k - 1]) {
+                            k++;
+                        }
+
+                        while (k < l && nums[l] == nums[l + 1]) {
+                            l--;
+                        }
+
+                    } else if (sum < target) {
+
+                        k++;
+
+                    } else {
+
+                        l--;
                     }
-
-                    hashSet.add((long) nums[k]);
                 }
             }
         }
 
-        return new ArrayList<>(st);
+        return ans;
     }
 }
