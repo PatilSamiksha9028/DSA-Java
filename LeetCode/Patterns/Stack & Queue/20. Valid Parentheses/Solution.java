@@ -1,17 +1,41 @@
+
+import java.util.*;
+
 class Solution {
     public boolean isValid(String s) {
-        while(s.length()>0)
-        {
-          int  oldLength=s.length();
-          s=s.replace("[]","");
-          s=s.replace("{}","");
-          s=s.replace("()","");
 
- if (s.length() == oldLength) {
-                return false;
+        Stack<Character> st = new Stack<>();
+
+        for(int i = 0; i < s.length(); i++) {
+
+            char ch = s.charAt(i);
+
+            // Opening brackets
+            if(ch == '(' || ch == '[' || ch == '{') {
+                st.push(ch);
+            }
+
+            // Closing brackets
+            else {
+
+                if(st.isEmpty()) {
+                    return false;
+                }
+
+                char top = st.peek();
+
+                if((ch == ')' && top == '(') ||
+                   (ch == ']' && top == '[') ||
+                   (ch == '}' && top == '{')) {
+
+                    st.pop();
+                }
+                else {
+                    return false;
+                }
             }
         }
-        return true;
-        
+
+        return st.isEmpty();
     }
 }
