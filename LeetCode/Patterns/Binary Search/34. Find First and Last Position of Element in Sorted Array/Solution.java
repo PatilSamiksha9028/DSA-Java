@@ -3,59 +3,67 @@ class Solution {
 
     public int[] searchRange(int[] nums, int target) {
 
-        int n = nums.length;
-
-        int first = lowerbound(nums, n, target);
-
-        // Check if target exists
-        if (first == n || nums[first] != target) {
-            return new int[]{-1, -1};
-        }
-
-        int last = upperbound(nums, n, target) - 1;
+        int first = findFirst(nums, target);
+        int last = findLast(nums, target);
 
         return new int[]{first, last};
     }
 
-    // Lower Bound
-    int lowerbound(int[] nums, int n, int target) {
+    // Find First Occurrence
+    public int findFirst(int[] nums, int target) {
 
         int low = 0;
-        int high = n;
+        int high = nums.length - 1;
+        int first = -1;
 
-        while (low < high) {
+        while (low <= high) {
 
             int mid = low + (high - low) / 2;
 
-            if (nums[mid] >= target) {
-                high = mid;
+            if (nums[mid] == target) {
+
+                first = mid;
+                high = mid - 1;
+            }
+            else if (nums[mid] < target) {
+
+                low = mid + 1;
             }
             else {
-                low = mid + 1;
+
+                high = mid - 1;
             }
         }
 
-        return low;
+        return first;
     }
 
-    // Upper Bound
-    int upperbound(int[] nums, int n, int target) {
+    // Find Last Occurrence
+    public int findLast(int[] nums, int target) {
 
         int low = 0;
-        int high = n;
+        int high = nums.length - 1;
+        int last = -1;
 
-        while (low < high) {
+        while (low <= high) {
 
             int mid = low + (high - low) / 2;
 
-            if (nums[mid] > target) {
-                high = mid;
+            if (nums[mid] == target) {
+
+                last = mid;
+                low = mid + 1;
+            }
+            else if (nums[mid] < target) {
+
+                low = mid + 1;
             }
             else {
-                low = mid + 1;
+
+                high = mid - 1;
             }
         }
 
-        return low;
+        return last;
     }
 }
